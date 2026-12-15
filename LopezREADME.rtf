@@ -1,0 +1,54 @@
+README File
+
+
+Jadelyn Lopez
+
+Included:
+
+Stata dataset
+ess11_swiid_merged.dta
+
+This data is merged Round 11 European Social Survey data, only looking at Italy and Sweden, and the SWIID 9.7 dataset with only data on Italy and Sweden. This was downloaded in November 2026.
+
+
+Stata do files
+lopezpreparation.do
+
+This cleans and prepares the ESS data and the SWIID 9.7 data,merging them, providing clean labels, binary indicators by country, and compressing the decile measure into quintiles for analysis.
+
+lopezanalysis.do
+
+This runs the visuals, such as ordered logit models for the quintiles, regression table, and coefficient plots.
+
+README file: 
+
+lopezREADME.rtf 
+
+Provides information on data analysis, organization, and replication files.
+
+lopezLABBOOK.md
+
+Notes on data, coding decisions, and choice of model.
+
+
+Variables and their measures:
+
+trstprl   "Trust in Country's Parliament (0-10)"
+trstplt   "Trust in Politicians (0-10)"
+trstprt   "Trust in Political Parties (0-10)"
+stfgov    "Satisfaction with National Government (0-10)"
+stfdem    "Satisfaction with Democracy (0-10)"
+stfhlth   "Healthcare Evaluation (0-10)"
+hinctnta  "Household Total Net Income Decile (1-10)"
+agea      "Age"
+eduyrs    "Years of Education"
+gini_mkt  "Market-Income Gini Index"
+gini_disp "Disposable-Income Gini Index"
+rel_red   "Relative Redistribution (%)"
+abs_red   "Absolute Redistribution"
+
+trust_5   "Trust in Country's Parliament Quintile Scale (1-5)"
+health_5  "Healthcare Evaluation Quintile Scale (1-5)"
+inc_quintile "Household Total Net Income Quintile Scale (1-5)"
+
+
