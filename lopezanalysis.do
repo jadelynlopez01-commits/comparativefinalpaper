@@ -1,5 +1,5 @@
 * Jadelyn Lopez
-* Sweden and Italy - Analysis & Poster Replication
+* Sweden and Italy 
 ***********************************************************
 clear all
 set more off
@@ -209,47 +209,6 @@ marginsplot, scheme(s1color) ///
 	title("Predicted Probability of Very Good Healthcare Evaluation (9-10)", size(medium)) ///
 	name(fig2_health_out5, replace)
 graph export "lopez-fig2-health-out5.png", replace
-
-
-* figure 3: exploratory gender extension (women vs. men subsamples for good healthcare evaluation, outcome 4)
-
-* women subsample
-estimates restore m5_health_women
-margins italy, at(inc_quintile=(1(1)5) (mean) agea eduyrs) predict(outcome(4))
-marginsplot, scheme(s1color) ///
-	plotopts(msize(vsmall)) ///
-	plot1opts(lcolor(navy) mcolor(navy) msymbol(circle) lpattern(solid)) ///
-	ci1opts(color(navy%25) lwidth(none)) ///
-	plot2opts(lcolor(gold*1.2) mcolor(gold*1.2) msymbol(triangle) lpattern(dash)) ///
-	ci2opts(color(gold%30) lwidth(none)) ///
-	recastci(rarea) ///
-	xtitle("Household Income Quintile (1 = Lowest, 5 = Highest)") ///
-	ytitle("Pr(Good Healthcare Evaluation)") ///
-	xlabel(1 "Q1" 2 "Q2" 3 "Q3" 4 "Q4" 5 "Q5", labsize(small)) ///
-	ylabel(, angle(horizontal) labsize(small)) ///
-	legend(ring(0) bplacement(12) rows(1) order(3 "Sweden" 4 "Italy")) ///
-	title("Women: Good Healthcare Evaluation Across Income (7-8)", size(medium)) ///
-	name(fig3_health_women, replace)
-graph export "lopez-fig3-health-women.png", replace
-
-* men subsample
-estimates restore m6_health_men
-margins italy, at(inc_quintile=(1(1)5) (mean) agea eduyrs) predict(outcome(4))
-marginsplot, scheme(s1color) ///
-	plotopts(msize(vsmall)) ///
-	plot1opts(lcolor(navy) mcolor(navy) msymbol(circle) lpattern(solid)) ///
-	ci1opts(color(navy%25) lwidth(none)) ///
-	plot2opts(lcolor(gold*1.2) mcolor(gold*1.2) msymbol(triangle) lpattern(dash)) ///
-	ci2opts(color(gold%30) lwidth(none)) ///
-	recastci(rarea) ///
-	xtitle("Household Income Quintile (1 = Lowest, 5 = Highest)") ///
-	ytitle("Pr(Good Healthcare Evaluation)") ///
-	xlabel(1 "Q1" 2 "Q2" 3 "Q3" 4 "Q4" 5 "Q5", labsize(small)) ///
-	ylabel(, angle(horizontal) labsize(small)) ///
-	legend(ring(0) bplacement(12) rows(1) order(3 "Sweden" 4 "Italy")) ///
-	title("Men: Good Healthcare Evaluation Across Income (7-8)", size(medium)) ///
-	name(fig3_health_men, replace)
-graph export "lopez-fig3-health-men.png", replace
 
 
 * with ologit, make a predicted probability graph for 1-2 category, for 3-4 category, for 5-6, 7-8, 9-10
